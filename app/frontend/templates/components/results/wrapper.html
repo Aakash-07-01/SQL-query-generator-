@@ -1,0 +1,19 @@
+{% if result %}
+{% if result.error %}
+
+    {% include 'components/notifications/error_default.html' %}
+
+{% elif result.describe %}
+
+    {% include 'components/describe.html' %}
+
+{% elif result.sql %}
+
+    {% include 'components/results/success_result.html' %}
+
+{% else %}
+
+    {% include 'components/notifications/note_no_results.html' %}
+
+{% endif %}
+{% endif %}

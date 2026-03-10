@@ -1,0 +1,9 @@
+models/
+__pycache__/
+*.pyc
+tree.txt
+.env
+.app
+functions.txt
+.env
+node_modules

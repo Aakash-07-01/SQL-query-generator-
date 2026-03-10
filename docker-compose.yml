@@ -1,0 +1,43 @@
+services:
+  postgres_nl2sql:
+    container_name: ${DB_HOST}
+    image: postgres:15
+    build:
+      context: ./services/postgres
+      dockerfile: Dockerfile
+      args:
+        DB_USER_READONLY: ${DB_USER_READONLY}
+        DB_PASSWORD_READONLY: ${DB_PASSWORD_READONLY}
+        DB_NAME: ${DB_NAME}
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      DB_USER_READONLY: ${DB_USER_READONLY}
+      DB_PASSWORD_READONLY: ${DB_PASSWORD_READONLY}
+    ports:
+      - "${DB_PORT}:${DB_PORT}"
+
+  backend_nl2sql:
+    container_name: ${BACKEND_CONTAINER_NAME}
+    build:
+      context: .
+      dockerfile: ./app/backend/Dockerfile
+      args:
+        GUNICORN_FLASK: ${GUNICORN_FLASK}
+        GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT}
+        FLASK_RUN_PORT: ${FLASK_RUN_PORT}
+        FLASK_RUN_HOST: ${FLASK_RUN_HOST}
+    ports:
+      - "${FLASK_RUN_PORT}:${FLASK_RUN_PORT}"
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_NAME: ${DB_NAME}
+      DB_USER_READONLY: ${DB_USER_READONLY}
+      DB_PASSWORD_READONLY: ${DB_PASSWORD_READONLY}
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME}
+    depends_on:
+      - postgres_nl2sql
+
+volumes:
+  pgdata:

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Natural Language to SQL Converter MVP</title>
+    <!-- Bokeh resources -->
+    <link href="https://cdn.bokeh.org/bokeh/release/bokeh-3.4.3.min.css" rel="stylesheet">
+    <link href="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.4.3.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/body.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/notifications.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/buttons.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/forms.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/tables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/sql_query.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/tabs.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components/loading_overlay.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/third-party/bokeh.css') }}">
+    <!-- Bokeh JS -->
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.4.3.min.js"></script>
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.4.3.min.js"></script>
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-3.4.3.min.js"></script>
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.4.3.min.js"></script>
+</head>
+<body>
+
+    {% include 'base.html' %}
+
+    <script src="{{ url_for('static', filename='js/set_question.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/tabs.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/sql_query_display/sql_expansion.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/sql_query_display/sql_handler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/sql_query_display/sql_interaction.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/loading-overlay.js') }}"></script>
+</html>
